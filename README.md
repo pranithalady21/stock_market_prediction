@@ -1,11 +1,79 @@
-# Python and Flask-Sqlite register application
-This project aims to predict stock market prices using machine learning techniques. </br>
-Built with Dash, a productive Python framework for creating web applications, and Plotly, a graphing library for interactive and publication-quality visualizations, the application allows users to visualize historical stock data and future predictions. </br>
-The project structure includes key components such as the main application script (app.py), historical stock data currently using yahoo finance API. </br>
-And various dropdwon selectable Machine Learning Models including LSTM, Decision Tree, SVM, Random Forest Classifier.  </br>
-Custom CSS and other assets enhance the user interface. To get started, clone the repository, install the required dependencies, and run the application locally to explore and predict stock market prices interactively.</br>
-![WhatsApp Image 2024-06-20 at 2 10 28 PM](https://github.com/HUNTER9769/Python-and-Flask-Sqlite-register-application/assets/118692025/6c4cbee2-7020-4aa0-be7d-5794d8df6338) </br>
-![WhatsApp Image 2024-06-20 at 2 12 23 PM](https://github.com/HUNTER9769/Python-and-Flask-Sqlite-register-application/assets/118692025/6ec73c53-f95b-431e-9dd1-0d18d42c42db) </br>
-![WhatsApp Image 2024-06-20 at 2 16 01 PM](https://github.com/HUNTER9769/Python-and-Flask-Sqlite-register-application/assets/118692025/20dd9440-bb19-4c78-8864-0946bf826b1a) </br>
-![WhatsApp Image 2024-06-20 at 2 16 37 PM](https://github.com/HUNTER9769/Python-and-Flask-Sqlite-register-application/assets/118692025/32e47d3a-0de1-4429-b47f-da80e540a7fe)</br>
-![WhatsApp Image 2024-06-20 at 2 17 29 PM](https://github.com/HUNTER9769/Stock-Market-Price-Prediction-using-Machine-Learning/assets/118692025/46fc3fae-2149-4f96-ba24-90d7a1cabec6)
+# Stock Market Price Prediction using Machine Learning
+
+This repository contains a Python web application that predicts and visualizes stock market prices using machine learning models and interactive dashboards (built with Flask + Dash and Plotly).
+
+The app provides a UI to explore historical stock data, visualize trends, and generate short-term price predictions using model(s) such as LSTM, Decision Trees, Random Forests, and other algorithms included in the codebase.
+
+## Highlights
+
+- Web UI built with Flask and Dash
+- Interactive charts and visualizations using Plotly
+- Example ML models for time-series forecasting (LSTM, Random Forest, Decision Tree, SVM, etc.)
+- SQLite instance database for basic user/session data (see `instance/app.db`)
+
+## Quick start
+
+Recommended: create and activate a Python virtual environment before installing dependencies.
+
+1. Clone the repository (if you haven't already):
+
+	git clone <repo-url>
+	cd "Stock-Market-Price-Prediction-using-Machine-Learning"
+
+2. Create a virtual environment (macOS / Linux):
+
+	python3 -m venv .venv
+	source .venv/bin/activate
+
+3. Install dependencies:
+
+	pip install --upgrade pip
+	pip install -r app_new/requirements.txt
+
+	Note: `requirements.txt` includes heavy packages like TensorFlow — use `tensorflow-cpu` if you want a smaller install.
+
+4. Run the app (from repository root):
+
+	python3 app_new/run.py
+
+	The app defaults to host 127.0.0.1 and port 8050. Open http://127.0.0.1:8050 in your browser.
+
+## Project layout (important files)
+
+- `app/` — application package with Flask/Dash app factory, pages, and models
+- `app_new/run.py` — runner script that calls the app factory and starts the server
+- `app_new/requirements.txt` — Python dependencies
+- `instance/app.db` — SQLite database used by the app (do not commit secrets here)
+- `user.csv` — example user data (if present)
+
+See `app/pages/` for Dash pages and `app/models.py` for model-building helpers.
+
+## Usage notes
+
+- Data source: the project uses Yahoo Finance (via `yfinance`) to fetch historical stock data by default. Ensure you have network access.
+- Model training: some notebooks/scripts may train models locally. Training can require significant CPU/GPU and memory for LSTM/TensorFlow models.
+- If you only want to run the web UI and demo charts, you can skip heavy installs (e.g., TensorFlow) as long as the app doesn't attempt to train models at runtime.
+
+## Troubleshooting
+
+- If you see import errors, verify the virtual environment is active and `pip install -r app_new/requirements.txt` was run inside it.
+- For TensorFlow install issues on macOS, prefer a Python version supported by the TF wheel (see TensorFlow docs) and consider using `tensorflow-cpu`.
+- If port 8050 is in use, start with a different port by editing `app_new/run.py` or setting the `PORT` environment variable and modify the call accordingly.
+
+## Contributing
+
+Contributions are welcome. Steps:
+
+1. Fork the repo
+2. Create a branch for your feature/fix
+3. Open a pull request with a description and minimal repro steps
+
+## License & Contact
+
+This project currently does not include an explicit license file. Add one (for example, MIT) if you intend to make the code public.
+
+For questions: open an issue in the repository with details and logs.
+
+---
+
+Files changed: updated README.md for a clearer project overview, quickstart, and troubleshooting.

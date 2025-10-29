@@ -26,25 +26,7 @@ layout = html.Div([
     
     
 
-        # dcc.Graph(
-            # Add graph data and layout here
-    # dcc.RadioItems(options=[ 'AAPL'], value='AAPL', id='controls'),
-    # html.H1('{}',style={'color':'white'},id='mape-markdown'),
-    # html.H1('{}',id='r2-markdown'),
-     
-    # dcc.Dropdown(
-    # id='controls',
-    # options=[{'label': 'Apple', 'value': 'AAPL'},
-    #          {'label': 'Amazon', 'value': 'AMZN'},
-    #          {'label': 'Tata Motors', 'value': 'TATAMOTORS.NS'}],
-    # value='AAPL'
-    # ),
-    # dcc.Dropdown(
-    # id='controls1',
-    # options=[{'label': 'LSTM', 'value': 'LSTM'},
-    #          {'label': 'Linear Regression', 'value': 'LR'}],
-    # value='LR'
-    # ),
+
     
     html.Div( [
     # dcc.Graph(id='second-graph'),
@@ -55,10 +37,17 @@ layout = html.Div([
     dbc.Row(
             [
                 dbc.Col(dcc.Dropdown(   id='controls',
-                                        options=[{'label': 'Apple', 'value': 'AAPL'},
-                                                {'label': 'Amazon', 'value': 'AMZN'},
-                                                {'label': 'Tata Motors', 'value': 'TATAMOTORS.NS'}],
-                                        value='AAPL',
+                                        options=[{'label': 'Tata Motors', 'value': 'TATAMOTORS.NS'},
+                                                {'label': 'Reliance Industries', 'value': 'RELIANCE.NS'},
+                                                {'label': 'TCS', 'value': 'TCS.NS'},
+                                                {'label': 'HDFC Bank', 'value': 'HDFCBANK.NS'},
+                                                {'label': 'Infosys', 'value': 'INFY.NS'},
+                                                {'label': 'ICICI Bank', 'value': 'ICICIBANK.NS'},
+                                                {'label': 'Hindustan Unilever', 'value': 'HINDUNILVR.NS'},
+                                                {'label': 'ITC', 'value': 'ITC.NS'},
+                                                {'label': 'Bharti Airtel', 'value': 'BHARTIARTL.NS'},
+                                                {'label': 'State Bank of India', 'value': 'SBIN.NS'}],
+                                        value='TATAMOTORS.NS',
                 style={'color':'black'}), width=3, align="left", style={'color':'black','height':'50px'}),
                 dbc.Col(dcc.Dropdown(   id='controls1',
                                         options=[{'label': 'LSTM', 'value': 'LSTM'},
@@ -99,19 +88,16 @@ layout = html.Div([
                 dbc.Col(html.Div(id='table-container', style={'width':'600px', 'height':'800px'}) , width='auto' , align="left", style={'margin-left':'10px'}),
 
                 dbc.Col(html.Div([dcc.Dropdown(   id='metric-dropdown',
-                                        options=[{'label': '1d', 'value': '1d'},
-                                                {'label': '5d', 'value': '5d'},
-                                                {'label': '1mo', 'value': '1mo'},
-                                                {'label': '3mo', 'value': '3mo'},
-                                                {'label': '6mo', 'value': '6mo'},
-                                                {'label': '1y', 'value': '1y'},
-                                                {'label': '2y', 'value': '2y'},
-                                                {'label': '5y', 'value': '5y'},
-                                                {'label': '10y', 'value': '10y'},
-                                                {'label': 'ytd', 'value': 'ytd'},
-                                                {'label': 'max', 'value': 'max'},
+                                        options=[{'label': '3 months', 'value': '3mo'},
+                                                {'label': '6 months', 'value': '6mo'},
+                                                {'label': '1 year', 'value': '1y'},
+                                                {'label': '2 years', 'value': '2y'},
+                                                {'label': '5 years', 'value': '5y'},
+                                                {'label': '10 years', 'value': '10y'},
+                                                {'label': 'Year to Date', 'value': 'ytd'},
+                                                {'label': 'Maximum Available', 'value': 'max'},
                                                 ],
-                                        value='1d', style={'color':'black'}), 
+                                        value='1y', style={'color':'black'}), 
                                         
                         html.Div(id='metric-div', children=[]),                
                         dcc.Graph(id='metric-graph', style={'width':'746px'})

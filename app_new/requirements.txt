@@ -1,0 +1,13 @@
+Flask>=2.0
+dash>=2.0
+dash-bootstrap-components
+pandas
+numpy
+yfinance
+SQLAlchemy
+Flask-SQLAlchemy
+plotly
+scikit-learn
+matplotlib
+tensorflow
+   # or tensorflow-cpu if you want smaller install

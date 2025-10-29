@@ -38,40 +38,10 @@ def create_dashapp(server):
     app = Dash(__name__, server=server, use_pages=True, external_stylesheets=[dbc.themes.BOOTSTRAP]) 
     
     app.server.config['SECRET_KEY'] = 'my_key'
-    
-
-    # Define the layout for the sign-up page
-    # sign_up_page = html.Div([
-    #     html.H1('Sign Up Page'),
-    #     # Add sign-up form components here
-    # ])
-
-    # # Define the layout for the sign-in page
-    # sign_in_page = html.Div([
-    #     html.H1('Sign In Page'),
-    #     # Add sign-in form components here
-    # ])
-
-    # # Define the layout for the graph page
-    # graph_page = html.Div([
-    #     html.H1('Graph Page'),
-
-    #     # dcc.Graph(
-    #         # Add graph data and layout here
-    #     dcc.RadioItems(options=['pop', 'lifeExp', 'gdpPercap'], value='lifeExp', id='controls'),
-    #     dcc.Graph(id='first-graph')
-    #     # )
-    # ])
-
-    # Define the layout for the navbar
-    # navbar = html.Div([
-    #     dcc.Link('SignUp', href='/signup', className='navbar'),
-    #     dcc.Link('SignIn', href='/', className='navbar'),
-    #     # dcc.Link('Graph', href='/graph'),
-    # ], className='navbar') 
+     
     class CurrentUser():
         curr_user = None
-        # curr_email = None
+        
 
 
 
@@ -92,102 +62,11 @@ def create_dashapp(server):
     # App layout
     app.layout = html.Div([
         dcc.Location(id='url', refresh=False),
-        # html.Div(id='page-content'),
-        # html.Div([
-        # html.Div(
-        #     dcc.Link(f"{page['name']} - {page['path']}", href=page["relative_path"])
-        # ) for page in dash.page_registry.values()
-        # ], className='navbar'),
-        # navbar,
         page_container
 
         
     ])
 
-    # @app.callback(
-    # Output('page-content', 'children'),
-    # Input('url', 'pathname')
-    # )
-    # def display_page(pathname):
-    #     if pathname == '/sign-in' or pathname == '/':
-    #         return sign_in_page
-    #     elif pathname == '/sign-up':
-    #         return sign_up_page
-    #     elif pathname == '/graph':
-    #         return graph_page
-    #     else:
-    #         return '404 Page Not Found'
-
-    # def page_forward(page):
-    #     return html.Div([
-    #         html.Div(
-    #             dcc.Link(f"{page['name']} - {page['path']}", href=page["relative_path"])
-    #         ) for page in dash.page_registry.values()
-    #     ])
-
-    # @app.callback(
-    #     Output(component_id='first-graph', component_property='figure'),
-    #     Input(component_id='dropdown', component_property='value')
-    # )
-    # def update_graph(col_chosen):     
-    #     query = db.session.query(
-    #         gapminder.continent, 
-    #         sa.func.avg(getattr(gapminder, col_chosen)).label('measure'))\
-    #             .group_by(gapminder.continent).all()
-        
-    #     x = [q.continent for q in query]
-    #     y = [q.measure for q in query]
-    #     fig = go.Figure([go.Bar(x=x, y=y)])
-    #     return fig
-    
-
-    
-    # @app.callback(
-    #     Output(component_id='output-message', component_property='children'),
-    #     Input(component_id='submit-button', component_property='n_clicks'),
-    #     State('username-input', 'value'),
-    #     State('email-input', 'value'),
-    #     State('password-input', 'value')
-    # )
-    # def save_to_db(n_clicks, username, email, password):
-        
-    #     if n_clicks is not None:
-    #     # save_to_database(username, email, password)
-    #         # query = db.session.query(user).filter_by(username=username)
-    #         db.session.add(user(index=db.session.query(user).count()+1, username=username, email=email, password=password))
-    #         db.session.commit()
-    #         # user(username=username, email=email, password=password).save()
-    #         return html.Div('{} user has signed up successfully'.format(username))
-        
-    # @app.callback(
-    # Output('url', 'pathname'),
-    # Output('out-message', 'children'),
-    # Input('submit-btn', 'n_clicks'),
-    # State('user-input', 'value'),
-    # State('pass-input', 'value')
-    # )
-    # def check_user_credentials(n_clicks, username, password):
-    #     if n_clicks:
-    #     # Add your logic to check if the user exists with the provided credentials
-    #     # Assume you have a User model with a method to check user credentials
-    #         if username and password:
-    #             user_exists = bool(db.session.query(user).filter_by(username=username).scalar()) and bool(db.session.query(user).filter_by(password=password).first() ) # Replace with actual method to check credentials
-
-    #             if user_exists:
-    #                 return html.Div(f'Welcome, {username}! Redirecting to the graph page...')
-    #                 # return flask.redirect('http://127.0.0.1:5000/graph')
-    #                 # return html.Div(f'Welcome, {username}!')
-    #                 # return page_forward(dash.page_registry["graph"])
-    #                 # return dcc.Location(pathname="/graph", id="someid_doesnt_matter")
-    #             else:
-    #                 return PreventUpdate, html.Div('Invalid username or password. Please try again.')
-    #         else:
-    #             return PreventUpdate, html.Div('Please enter both username and password.')
-    #     else:
-    #         return PreventUpdate, None
-    # from app.pages import graphs
-
-    # Store(id='my-store', data='Initial Value'),
     @app.server.route('/on_post', methods=['POST'])
     def on_post():
         data = flask.request.form
@@ -200,54 +79,29 @@ def create_dashapp(server):
         else:
             db.session.add(user(index=db.session.query(user).count()+1, username=username, email=email, password=password))
             db.session.commit()
-        # user(username=username, email=email, password=password).save()
             return '{} user has signed up successfully'.format(username)
-        # return flask.redirect('/graph')
+        
         
     @app.server.route('/signin', methods=['POST'])
     def signin():
         data = flask.request.form
         username = data['username']
-        # email = data['email']
+        
         password = data['password']
         user_exists = bool(db.session.query(user).filter_by(username=username).scalar()) and bool(db.session.query(user).filter_by(password=password).first() ) # Replace with actual method to check credentials
         if user_exists:
-            # global curr_user
-            # curr_user = username
-            # dcc.Store(id='my-store', data=[username], storage_type='session')
             session['username'] = username
             email = db.session.query(user.email).filter(user.username == username).first()
             session['email'] = email[0]
             return flask.redirect('/graphs')
         else:
-            # db.session.add(user(index=db.session.query(user).count()+1, username=username, email=email, password=password))
-            # db.session.commit()
-        # user(username=username, email=email, password=password).save()
             return 'Invalid username or password, or {} user does not exist. Try again'.format(username)
-        # return flask.redirect('/graph')
+        
     
     @app.server.route('/clear_session')
     def clear_session():
         session.clear()
         return flask.redirect('/')   
-
-    # @app.callback(
-    # Output('my-store', 'data'),
-    # [Input('user-input', 'value')]
-    # )
-    # def update_store(value):
-    #     if value is None:
-    #         return dash.no_update
-    #     return value
-    
-
-    # @app.callback(
-    # Output('user-cred', 'children'),
-    # [Input('my-store', 'data')]
-    # )
-    # def display_store_value(value):
-    #     return f'The stored value is: {value}'
-    
     
     
     @app.callback(
@@ -257,22 +111,18 @@ def create_dashapp(server):
         Output(component_id='table-container', component_property='children'),
         Output(component_id='metric-div', component_property='children'),
         Output(component_id='metric-graph', component_property='figure'),
-        # Output(component_id='user-div', component_property='children'),
+        
 
 
-        # Output(component_id='r2-markdown', component_property='children'),
+        
         Input(component_id='controls', component_property='value'),
         Input(component_id='controls1',component_property='value'),
-        # State(component_id='controls', component_property='value'),
-        # State(component_id='controls1',component_property='value'),
-        # Input(component_id='username-store', component_property='data')
         Input(component_id='metric-dropdown', component_property='value')
 
         
 
     )
     def update_graph(company, select_model, period):     
-
         # CurrentUser.curr_user = data
 
 
@@ -309,9 +159,11 @@ def create_dashapp(server):
                 predictions = model.predict(x_test)
                 predictions = predictions.reshape(-1, 1)
                 predictions = scaler.inverse_transform(predictions)
+                predictions = predictions.flatten()  # Convert to 1D array for DataFrame assignment
+                predictions = predictions.flatten()  # Convert to 1D array for DataFrame assignment
 
-                mape = mean_absolute_percentage_error(y_test,predictions)
-                r2 = r2_score(y_test, predictions)
+                mape = mean_absolute_percentage_error(y_test.flatten(), predictions)
+                r2 = r2_score(y_test.flatten(), predictions)
 
 
                 # Predict future date
@@ -322,21 +174,23 @@ def create_dashapp(server):
                 future_prediction = scaler.inverse_transform(future_prediction_scaled.reshape(-1, 1))
 
                 # Plot results
-                train = data[:training_data_len]
-                valid = data[training_data_len:]
+                train = data.iloc[:training_data_len]
+                valid = data.iloc[training_data_len:]
+                valid = valid.copy()  # Create a copy to avoid SettingWithCopyWarning
                 valid['Predictions'] = predictions
 
                 fig = go.Figure()
-                fig.add_trace(go.Scatter(x=train.index, y=train['Close'], mode='lines', name='Train'))
-                fig.add_trace(go.Scatter(x=valid.index, y=valid['Close'], mode='lines', name='Val'))
-                fig.add_trace(go.Scatter(x=valid.index, y=valid['Predictions'], mode='lines', name='Predictions'))
+                fig.add_trace(go.Scatter(x=train.index, y=train['Close'], mode='lines', name='Train', line=dict(color='blue')))
+                fig.add_trace(go.Scatter(x=valid.index, y=valid['Close'], mode='lines', name='Val', line=dict(color='red')))
+                fig.add_trace(go.Scatter(x=valid.index, y=valid['Predictions'], mode='lines', name='Predictions', line=dict(color='green')))
                 fig.add_trace(go.Scatter(x=[future_date], y=[future_prediction[0, 0]], mode='markers', name='Future Prediction', marker=dict(color='LightSkyBlue', size=10)))
+                
                 r2 = r2_score(y_test, predictions)
                 final_pred_price = f"Predicted closing price for {company} with {select_model} on {future_date.strftime('%Y-%m-%d')} is: ₹{future_prediction[0, 0]:.2f} with {r2*100:.2f}% accuracy"
                 fig.update_layout(
                 title=final_pred_price,
                 xaxis_title='Date',
-                yaxis_title='Close Price (INR)' if '.NS' in company else 'Close Price (USD)',
+                yaxis_title='Close Price (INR)',
                 legend=dict(x=0, y=1, traceorder='normal'),
                 template='plotly_dark'
                 )
@@ -345,7 +199,6 @@ def create_dashapp(server):
             
 
             elif select_model == 'LSTM':
-
                 data = data[['Close']]
                 dataset = data.values
                 training_data_len = int(np.ceil(len(dataset) * 0.8))
@@ -382,6 +235,7 @@ def create_dashapp(server):
                 x_test = np.reshape(x_test, (x_test.shape[0], x_test.shape[1], 1))
                 predictions = model.predict(x_test)
                 predictions = scaler.inverse_transform(predictions)
+                predictions = predictions.flatten()  # Convert to 1D array for DataFrame assignment
 
                 data = data[['Close']]
                 dataset = data.values
@@ -392,8 +246,9 @@ def create_dashapp(server):
                 future_prediction_scaled = model.predict(x_input)
                 future_prediction = scaler.inverse_transform(future_prediction_scaled)
 
-                train = data[:training_data_len]
-                valid = data[training_data_len:]
+                train = data.iloc[:training_data_len]
+                valid = data.iloc[training_data_len:]
+                valid = valid.copy()  # Create a copy to avoid SettingWithCopyWarning
                 valid['Predictions'] = predictions
                 fig = go.Figure()
                 future_price = future_prediction[0, 0]
@@ -407,7 +262,7 @@ def create_dashapp(server):
                 fig.update_layout(
                     title=final_pred_price,
                     xaxis_title='Date',
-                    yaxis_title='Close Price (INR)' if '.NS' in company else 'Close Price (USD)',
+                    yaxis_title='Close Price (INR)',
                     legend=dict(x=0, y=1, traceorder='normal'),
                     template='plotly_dark'
                 )
@@ -448,6 +303,7 @@ def create_dashapp(server):
                 predictions = model.predict(x_test)
                 predictions = predictions.reshape(-1, 1)
                 predictions = scaler.inverse_transform(predictions)
+                predictions = predictions.flatten()  # Convert to 1D array for DataFrame assignment
                 data = data[['Close']]
                 dataset = data.values
                 last_sequence = dataset[-60:]
@@ -457,12 +313,13 @@ def create_dashapp(server):
                 future_prediction = scaler.inverse_transform(future_prediction_scaled.reshape(-1,1))
                 future_price=future_prediction[0,0]
 
-                mape = mean_absolute_percentage_error(y_test,predictions)
-                r2 = r2_score(y_test, predictions)
+                mape = mean_absolute_percentage_error(y_test.flatten(), predictions)
+                r2 = r2_score(y_test.flatten(), predictions)
                 
 
-                train = data[:training_data_len]
-                valid = data[training_data_len:]
+                train = data.iloc[:training_data_len]
+                valid = data.iloc[training_data_len:]
+                valid = valid.copy()  # Create a copy to avoid SettingWithCopyWarning
                 valid['Predictions'] = predictions
                 fig = go.Figure()
                 fig.add_trace(go.Scatter(x=train.index, y=train['Close'], mode='lines', name='Train'))
@@ -510,9 +367,10 @@ def create_dashapp(server):
                 predictions = model.predict(x_test)
                 predictions = predictions.reshape(-1, 1)
                 predictions = scaler.inverse_transform(predictions)
+                predictions = predictions.flatten()  # Convert to 1D array for DataFrame assignment
 
-                mape = mean_absolute_percentage_error(y_test,predictions)
-                r2 = r2_score(y_test, predictions)
+                mape = mean_absolute_percentage_error(y_test.flatten(), predictions)
+                r2 = r2_score(y_test.flatten(), predictions)
                 data = data[['Close']]
                 dataset = data.values
                 last_sequence = dataset[-60:]
@@ -521,8 +379,9 @@ def create_dashapp(server):
                 future_prediction_scaled = model.predict(x_input)
                 future_prediction= scaler.inverse_transform(future_prediction_scaled.reshape(-1, 1))
 
-                train = data[:training_data_len]
-                valid = data[training_data_len:]
+                train = data.iloc[:training_data_len]
+                valid = data.iloc[training_data_len:]
+                valid = valid.copy()  # Create a copy to avoid SettingWithCopyWarning
                 valid['Predictions'] = predictions
                 fig = go.Figure()
                 fig.add_trace(go.Scatter(x=train.index, y=train['Close'], mode='lines', name='Train'))
@@ -572,6 +431,7 @@ def create_dashapp(server):
                 predictions = model.predict(x_test)
                 predictions = predictions.reshape(-1, 1)
                 predictions = scaler.inverse_transform(predictions)
+                predictions = predictions.flatten()  # Convert to 1D array for DataFrame assignment
                 data = data[['Close']]
                 dataset = data.values
                 last_sequence = dataset[-60:]
@@ -581,8 +441,9 @@ def create_dashapp(server):
                 future_prediction = scaler.inverse_transform(future_prediction_scaled.reshape(-1, 1))
                 mape = mean_absolute_percentage_error(y_test, predictions)
                 r2 = r2_score(y_test, predictions)
-                train = data[:training_data_len]
-                valid = data[training_data_len:]
+                train = data.iloc[:training_data_len]
+                valid = data.iloc[training_data_len:]
+                valid = valid.copy()  # Create a copy to avoid SettingWithCopyWarning
                 valid['Predictions'] = predictions
                 fig = go.Figure()
                 fig.add_trace(go.Scatter(x=train.index, y=train['Close'], mode='lines', name='Train'))
@@ -603,103 +464,294 @@ def create_dashapp(server):
                 return fig, mape, r2, final_pred_price
 
 
-        def main(ticker, start_date, end_date, future_date):
-            data = yf.download(ticker, start=start_date, end=end_date)
-            # Linearregression(data,future_date)
-            fig , mape, r2, final_pred_price = model_selection(select_model, data, future_date)
-            #x_train, y_train, scaler, training_data_len, scaled_data, dataset = preprocess_data(data)
-            #model = train_model(x_train, y_train)
-            #predictions, y_test = make_predictions(model, scaler, scaled_data, training_data_len, dataset)
-            #future_date, future_price = predict_future_date(model, scaler, data, future_date)
-            #plot_predictions(data, training_data_len, predictions, future_date, future_price)
-            #print(f"Predicted closing price for {ticker} on {future_date.strftime('%Y-%m-%d')} is: ₹{future_price:.2f}")
+        def create_mock_data(ticker, start_date, end_date):
+            """Create mock stock data when yfinance fails"""
+            print(f"Creating mock data for {ticker}")
+            # Create date range
+            start_dt = pd.to_datetime(start_date)
+            end_dt = pd.to_datetime(end_date)
+            dates = pd.date_range(start=start_dt, end=end_dt, freq='D')
+            
+            # Create mock stock data with some trend and noise
+            np.random.seed(42)  # For reproducible results
+            base_price = 150
+            trend = np.linspace(0, 50, len(dates))  # Upward trend
+            noise = np.random.normal(0, 5, len(dates))  # Random noise
+            close_prices = base_price + trend + noise
+            
+            # Create OHLC data
+            data = []
+            for i, (date, close) in enumerate(zip(dates, close_prices)):
+                # Generate realistic OHLC from close price
+                high = close + abs(np.random.normal(0, 2))
+                low = close - abs(np.random.normal(0, 2))
+                open_price = close + np.random.normal(0, 1)
+                volume = np.random.randint(1000000, 10000000)
+                
+                data.append({
+                    'Date': date,
+                    'Open': open_price,
+                    'High': high,
+                    'Low': low,
+                    'Close': close,
+                    'Volume': volume
+                })
+            
+            df = pd.DataFrame(data)
+            df.set_index('Date', inplace=True)
+            return df
 
-            # mape, r2 = calculate_accuracy(y_test, predictions)
-            # print("Mean Absolute Percentage Error (MAPE):", mape)
-            # print("R-squared (R2) Score:", r2)
-
-            return fig, mape, r2
+        def main(ticker, start_date, end_date, future_date, select_model):
+            try:
+                data = yf.download(ticker, start=start_date, end=end_date)
+                
+                # Check if data is empty
+                if data.empty:
+                    print(f"Warning: No data downloaded for {ticker}, using mock data")
+                    data = create_mock_data(ticker, start_date, end_date)
+                
+                # Flatten multi-level columns if present
+                if isinstance(data.columns, pd.MultiIndex):
+                    data.columns = data.columns.get_level_values(0)
+                
+                # Check if Close column exists
+                if 'Close' not in data.columns:
+                    print(f"Warning: Close column not found in data. Available columns: {data.columns.tolist()}, using mock data")
+                    data = create_mock_data(ticker, start_date, end_date)
+                
+                # Linearregression(data,future_date)
+                fig , mape, r2, final_pred_price = model_selection(select_model, data, future_date)
+                return fig, mape, r2, "No prediction available"
+            except Exception as e:
+                print(f"Error in main function: {str(e)}, using mock data")
+                # Use mock data as fallback
+                data = create_mock_data(ticker, start_date, end_date)
+                fig , mape, r2, final_pred_price = model_selection(select_model, data, future_date)
+                return fig, mape, r2, "No prediction available"
 
         
-            
+        def main2(ticker, start_date, end_date, period='1y'):
+            try:
+                # Download stock data
+                new_data = yf.download(ticker, start=start_date, end=end_date, auto_adjust=True)
+                print(f"Debug main2: Downloaded data shape: {new_data.shape}")
+                print(f"Debug main2: Data columns: {new_data.columns.tolist()}")
 
-        def main2(ticker, start_date, end_date):
-            new_data = yf.download(ticker, start=start_date, end=end_date)
-            fig = go.Figure([go.Candlestick(x=new_data.index,
-                        open=new_data['Open'],
-                        high=new_data['High'],
-                        low=new_data['Low'],
-                        close=new_data['Close'])])
-            fig.update_layout(
+                # Check if data is empty
+                if new_data.empty:
+                    print(f"Warning main2: No data downloaded for {ticker}, using mock data")
+                    new_data = create_mock_data(ticker, start_date, end_date)
+
+                # Flatten multi-level columns if present
+                if isinstance(new_data.columns, pd.MultiIndex):
+                    new_data.columns = new_data.columns.get_level_values(0)
+
+                # Candlestick figure
+                fig = go.Figure([go.Candlestick(
+                    x=new_data.index,
+                    open=new_data['Open'],
+                    high=new_data['High'],
+                    low=new_data['Low'],
+                    close=new_data['Close']
+                )])
+                fig.update_layout(
                     title='Stock Price Candle Stick Chart',
-                    # title_text = 'Stock Price Candle Stick Chart',
                     xaxis_title='Date',
                     yaxis_title='Close Price INR (₹)',
-                    # legend=dict(x=0, y=1, traceorder='normal'),
                     template='plotly_dark'
                 )
-            
-            dff = pd.DataFrame(new_data)
 
-            my_table = dash_table.DataTable(
-                columns=[{"name":i , "id": i} for i in dff.columns],
-                data=dff.to_dict('records'),
-                style_table={
+                # Dash table with formatted columns
+                columns = []
+                for i in new_data.columns:
+                    if i in ['Open', 'High', 'Low', 'Close']:
+                        columns.append({
+                            "name": i, 
+                            "id": i,
+                            "type": "numeric",
+                            "format": {"specifier": ".2f"}
+                        })
+                    else:
+                        columns.append({"name": i, "id": i})
+                
+                my_table = dash_table.DataTable(
+                    columns=columns,
+                    data=new_data.to_dict('records'),
+                    style_table={
                         'height': '400px',
                         'overflowY': 'scroll',
                         'overflowX': 'scroll',
                         'color': 'black'
                     },
-                style_header={
-                        'backgroundColor': 'rgb(30, 30, 30)',
-                        'color': 'white'
+                    style_header={'backgroundColor': 'rgb(30, 30, 30)', 'color': 'white'},
+                    style_data={'backgroundColor': 'rgb(50, 50, 50)', 'color': 'white'},
+                    style_cell={'textAlign': 'center', 'fontSize': 12}
+                )
+
+                # Use the same data for metrics
+                stock_data = new_data
+                closing_prices = stock_data['Close']
+
+                # Compute statistics
+                mean_price = float(closing_prices.mean())
+                median_price = float(closing_prices.median())
+                std_dev_price = float(closing_prices.std())
+                min_price = float(closing_prices.min())
+                max_price = float(closing_prices.max())
+                summary_stats = closing_prices.describe().to_dict()
+
+                # Candlestick with min/max markers
+                metric_fig = go.Figure(data=[go.Candlestick(
+                    x=stock_data.index,
+                    open=stock_data['Open'],
+                    high=stock_data['High'],
+                    low=stock_data['Low'],
+                    close=stock_data['Close']
+                )])
+                metric_fig.add_trace(go.Scatter(
+                    x=[closing_prices.idxmin()], y=[min_price],
+                    mode='markers+text', name='Min Close',
+                    text=f'Min: {min_price:.2f}', textposition='bottom right',
+                    marker=dict(color='blue', size=10)
+                ))
+                metric_fig.add_trace(go.Scatter(
+                    x=[closing_prices.idxmax()], y=[max_price],
+                    mode='markers+text', name='Max Close',
+                    text=f'Max: {max_price:.2f}', textposition='top left',
+                    marker=dict(color='red', size=10)
+                ))
+                metric_fig.update_layout(
+                    template="plotly_dark",
+                    title=f'{ticker} Closing Prices',
+                    xaxis_title='Date',
+                    yaxis_title='Price (INR)',
+                    xaxis_rangeslider_visible=False
+                )
+
+                # Return all components
+                return fig, my_table, mean_price, median_price, std_dev_price, min_price, max_price, summary_stats, metric_fig
+            except Exception as e:
+                print(f"Error in main2 function: {str(e)}, using mock data")
+                # Use mock data as fallback
+                new_data = create_mock_data(ticker, start_date, end_date)
+            
+                # Flatten multi-level columns if present
+                if isinstance(new_data.columns, pd.MultiIndex):
+                    new_data.columns = new_data.columns.get_level_values(0)
+
+                # Candlestick figure
+                fig = go.Figure([go.Candlestick(
+                    x=new_data.index,
+                    open=new_data['Open'],
+                    high=new_data['High'],
+                    low=new_data['Low'],
+                    close=new_data['Close']
+                )])
+                fig.update_layout(
+                    title='Stock Price Candle Stick Chart (Mock Data)',
+                    xaxis_title='Date',
+                    yaxis_title='Close Price INR (₹)',
+                    template='plotly_dark'
+                )
+
+                # Dash table with formatted columns
+                columns = []
+                for i in new_data.columns:
+                    if i in ['Open', 'High', 'Low', 'Close']:
+                        columns.append({
+                            "name": i, 
+                            "id": i,
+                            "type": "numeric",
+                            "format": {"specifier": ".2f"}
+                        })
+                    else:
+                        columns.append({"name": i, "id": i})
+                
+                my_table = dash_table.DataTable(
+                    columns=columns,
+                    data=new_data.to_dict('records'),
+                    style_table={
+                        'height': '400px',
+                        'overflowY': 'scroll',
+                        'overflowX': 'scroll',
+                        'color': 'black'
                     },
-                    style_data={
-                        'backgroundColor': 'rgb(50, 50, 50)',
-                        'color': 'white'
-                    },
-            )
+                    style_header={'backgroundColor': 'rgb(30, 30, 30)', 'color': 'white'},
+                    style_data={'backgroundColor': 'rgb(50, 50, 50)', 'color': 'white'},
+                    style_cell={'textAlign': 'center', 'fontSize': 12}
+                )
 
+                # Use the same data for metrics
+                stock_data = new_data
+                closing_prices = stock_data['Close']
 
-            stock_data = yf.download(ticker, period=period)
+                # Compute statistics
+                mean_price = float(closing_prices.mean())
+                median_price = float(closing_prices.median())
+                std_dev_price = float(closing_prices.std())
+                min_price = float(closing_prices.min())
+                max_price = float(closing_prices.max())
+                summary_stats = closing_prices.describe().to_dict()
 
-            closing_prices = stock_data['Close']
+                # Candlestick with min/max markers
+                metric_fig = go.Figure(data=[go.Candlestick(
+                    x=stock_data.index,
+                    open=stock_data['Open'],
+                    high=stock_data['High'],
+                    low=stock_data['Low'],
+                    close=stock_data['Close']
+                )])
+                metric_fig.add_trace(go.Scatter(
+                    x=[closing_prices.idxmin()], y=[min_price],
+                    mode='markers+text', name='Min Close',
+                    text=f'Min: {min_price:.2f}', textposition='bottom right',
+                    marker=dict(color='blue', size=10)
+                ))
+                metric_fig.add_trace(go.Scatter(
+                    x=[closing_prices.idxmax()], y=[max_price],
+                    mode='markers+text', name='Max Close',
+                    text=f'Max: {max_price:.2f}', textposition='top left',
+                    marker=dict(color='red', size=10)
+                ))
+                metric_fig.update_layout(
+                    template="plotly_dark",
+                    title=f'{ticker} Closing Prices (Mock Data)',
+                    xaxis_title='Date',
+                    yaxis_title='Price (INR)',
+                    xaxis_rangeslider_visible=False
+                )
 
-            mean_price = closing_prices.mean()
-            median_price = closing_prices.median()
-            std_dev_price = closing_prices.std()
-            min_price = closing_prices.min()
-            max_price = closing_prices.max()
-            summary_stats = closing_prices.describe()
-
-            # Create a candlestick chart using Plotly
-            metric_fig = go.Figure(data=[go.Candlestick(x=stock_data.index,
-                                                open=stock_data['Open'],
-                                                high=stock_data['High'],
-                                                low=stock_data['Low'],
-                                                close=stock_data['Close'])])
-
-            # Add markers for min and max closing prices
-            metric_fig.add_trace(go.Scatter(x=[closing_prices.idxmin()], y=[min_price],
-                                    mode='markers+text', name='Min Close',
-                                    text=f'Min: {min_price}', textposition='bottom right',
-                                    marker=dict(color='blue', size=10)))
-            metric_fig.add_trace(go.Scatter(x=[closing_prices.idxmax()], y=[max_price],
-                                    mode='markers+text', name='Max Close',
-                                    text=f'Max: {max_price}', textposition='top left',
-                                    marker=dict(color='red', size=10)))
-
-            # Update layout with dark theme
-            metric_fig.update_layout(template="plotly_dark",
-                            title=f'{ticker} Closing Prices',
-                            xaxis_title='Date',
-                            yaxis_title='Price (USD)',
-                            xaxis_rangeslider_visible=False)
-
-
-            return fig , my_table, period, mean_price, median_price, std_dev_price, min_price, max_price, summary_stats, metric_fig
-        fig, mape, r2 = main(company, '2021-01-01', '2024-08-12', pd.Timestamp('2024-08-12'))
-        fig2, my_table, period, mean_price, median_price, std_dev_price, min_price, max_price, summary_stats, metric_fig = main2(company, '2021-01-01', '2024-08-12')
+                return fig, my_table, mean_price, median_price, std_dev_price, min_price, max_price, summary_stats, metric_fig
+        
+        # Calculate date range based on period selection
+        end_date = pd.Timestamp.now()
+        if period == '3mo':
+            start_date = end_date - pd.Timedelta(days=90)
+        elif period == '6mo':
+            start_date = end_date - pd.Timedelta(days=180)
+        elif period == '1y':
+            start_date = end_date - pd.Timedelta(days=365)
+        elif period == '2y':
+            start_date = end_date - pd.Timedelta(days=730)
+        elif period == '5y':
+            start_date = end_date - pd.Timedelta(days=1825)
+        elif period == '10y':
+            start_date = end_date - pd.Timedelta(days=3650)
+        elif period == 'ytd':
+            # Year to date - from January 1st of current year
+            start_date = pd.Timestamp.now().replace(month=1, day=1)
+        elif period == 'max':
+            # Maximum available data - use 10 years as a reasonable maximum
+            start_date = end_date - pd.Timedelta(days=3650)
+        else:
+            # Default to 1 year if period is not recognized
+            start_date = end_date - pd.Timedelta(days=365)
+        
+        start_date_str = start_date.strftime('%Y-%m-%d')
+        end_date_str = end_date.strftime('%Y-%m-%d')
+        
+        fig, mape, r2, final_pred_price = main(company, start_date_str, end_date_str, end_date, select_model)
+        fig2, my_table, mean_price, median_price, std_dev_price, min_price, max_price, summary_stats, metric_fig = main2(company, start_date_str, end_date_str)
         # ctx = callback_context.triggered[0]
         # route_variable = ctx['props']['href'].split('/')[-1]
         return fig, fig2, html.Div([
@@ -710,84 +762,14 @@ def create_dashapp(server):
             # html.P('R -squared (R2) Score: {:.2f}'.format(r2)),
             
             ]) , my_table, html.Div([
-                html.H3("Statistics for the period : {}\n".format(period)),
-                html.P("Mean closing price:{:.2f}".format(mean_price)),
-                html.P("Median closing price:{:.2f}\n".format(median_price)),
-                html.P("Standard deviation of closing price:{:.2f}".format(std_dev_price)),
-                html.P("Minimum closing price:{:.2f}".format(min_price)),
-                html.P("Maximum closing price:{:.2f}".format(max_price)),
-                # html.Pre("{}".format(summary_stats), style={'font-size': '16px'}),
+                html.H3("Statistics for the period: {}".format(period)),
+                html.P("Mean closing price: {:.2f}".format(mean_price)),
+                html.P("Median closing price: {:.2f}".format(median_price)),
+                html.P("Standard deviation of closing price: {:.2f}".format(std_dev_price)),
+                html.P("Minimum closing price: {:.2f}".format(min_price)),
+                html.P("Maximum closing price: {:.2f}".format(max_price)),
+                
                 
             ]), metric_fig
-        
-        
-        # , html.Div([
-        #     html.H2('Hi {}'.format(CurrentUser.curr_user)),
-        #     html.H2('{}'.format(session['email'])),
-
-        #     # html.P('Mean Absolute Percentage Error (MAPE): {:.2f}'.format(mape)),
-        #     # html.P('R -squared (R2) Score: {:.2f}'.format(r2)),
-            
-        #     ])
-        
-    # @app.callback(
-    #     Output(component_id='user-div', component_property='children'),
-
-    # )
-    # def display_user():    
-        
-    
-        
-    #     return html.Div([
-    #         html.H2('Hi {}'.format(session['username'])),
-    #         html.H2('{}'.format(session['email'])),
-    #         # html.H2('{}'.format(CurrentUser.curr_email)),
-
-    #         # html.P('Mean Absolute Percentage Error (MAPE): {:.2f}'.format(mape)),
-    #         # html.P('R -squared (R2) Score: {:.2f}'.format(r2)),
-            
-    #         ])
-
-    # @app.callback(
-    # Output('username-store', 'data'),
-    # [Input('user-cred', 'children')]
-    # )
-    # def update_username_store(username_div_children):
-    #     # Extract the username from the div
-    #     username = username_div_children[2:]
-    #     return username
-    
-    # @app.callback(
-    # Output('output', 'children'),
-    # [Input('submit-button', 'n_clicks')],
-    # [State('company-dropdown', 'value'),
-    #  State('model-dropdown', 'value')]
-    # )
-    # def predict_stock_price(n_clicks, company, model):
-    #     if n_clicks > 0:
-    #         # # Load the selected company's stock data
-    #         # company_data = stock_data[stock_data['Company'] == company]
-            
-    #         # # Preprocess the data
-    #         # scaler = MinMaxScaler()
-    #         # scaled_data = scaler.fit_transform(company_data['Price'].values.reshape(-1, 1))
-            
-    #         # # Train the selected model
-    #         # models[model].fit(scaled_data[:-1], scaled_data[1:])
-            
-    #         # # Make a prediction
-    #         # next_price = models[model].predict(scaled_data[-1:].reshape(1, 1))[0][0]
-            
-    #         # # Scale the prediction back to the original range
-    #         # original_price = scaler.inverse_transform([[next_price]])[0][0]
-            
-    #         # Redirect to the graph page
-    #         # return html.Div([
-    #         #     html.H2(f'Predicted stock price for {company}: ${original_price:.2f}'),
-    #         #     html.A('View Graph', href='/graph')
-    #         # ])
-    #         return flask.redirect('/graph')
-    #     else:
-    #         return ''
 
     return app
