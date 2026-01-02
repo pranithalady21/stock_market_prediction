@@ -1,5 +1,7 @@
 from dash import html, register_page, dcc
-from dash_core_components import Store
+from dash import dcc
+Store = dcc.Store
+
 #from dash import Store
 
 

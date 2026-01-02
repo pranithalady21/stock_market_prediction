@@ -15,8 +15,8 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import MinMaxScaler
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, LSTM
+from keras.models import Sequential
+from keras.layers import Dense, LSTM
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
 from sklearn.metrics import mean_absolute_percentage_error, r2_score

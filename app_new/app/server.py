@@ -14,9 +14,9 @@ def create_app():
     db.init_app(server)
     
     with server.app_context():
-        df = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapminder2007.csv')
+        df = pd.read_csv('gapminder2007.csv')
         df.to_sql('gapminder2007', con=db.engine, if_exists='replace')
-        df1 = pd.read_csv('/Users/sameer/Downloads/Shreyas Project copy/Stock-Market-Price-Prediction-using-Machine-Learning/app_new/user.csv')
+        df1 = pd.read_csv(r'D:\Capstone_Project\stock_market_prediction\stock_market_prediction\app_new\user.csv')
         df1.to_sql('user', con=db.engine, if_exists='append')
         # df1.to_sql('user', con=db.engine)
 
